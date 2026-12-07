@@ -27,7 +27,7 @@ export interface MiniPuzzle {
 const clues: Clue[] = cluesData;
 
 export const getClueByIndex = createServerFn({ method: "GET" })
-	.inputValidator((index: number) => index)
+	.validator((index: number) => index)
 	.handler(({ data: index }) => {
 		const normalizedIndex =
 			((index % clues.length) + clues.length) % clues.length;
@@ -35,7 +35,7 @@ export const getClueByIndex = createServerFn({ method: "GET" })
 	});
 
 export const generateMiniPuzzle = createServerFn({ method: "GET" })
-	.inputValidator((seed: string) => seed)
+	.validator((seed: string) => seed)
 	.handler(({ data: seed }) => {
 		return createMiniPuzzle(seed);
 	});
